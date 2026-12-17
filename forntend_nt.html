@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIC MA ไมค์มา คาราโอเกะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MIC MA</h1>
+  <p>🎤 ไมค์มา — หยิบไมค์ แล้วร้องให้สุดเสียง</p>
+</header>
+
+<main class="wrap">
+  <section class="stage">
+    <div class="panel">
+      <div class="screen" id="screen">เลือกเพลง กด "ค้นคาราโอเกะ"<br>แล้วนำลิงก์ YouTube มาวางด้านล่าง</div>
+      <div id="now">ยังไม่ได้เลือกเพลง</div>
+      <form class="row" id="playForm">
+        <input id="link" placeholder="วางลิงก์ YouTube ที่นี่" aria-label="ลิงก์ YouTube">
+        <button>▶ เล่นบนเวที</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>คิวเพลง</h2>
+      <ol id="queue"></ol>
+      <button id="next">⏭ ร้องเพลงถัดไป</button>
+    </div>
+  </section>
+
+  <div class="row tools">
+    <input id="search" placeholder="🔍 ค้นหาชื่อเพลงหรือศิลปิน" aria-label="ค้นหาเพลง">
+    <button class="filter on" data-f="all">ทั้งหมด</button>
+    <button class="filter" data-f="th">เพลงไทย</button>
+    <button class="filter" data-f="inter">เพลงสากล</button>
+    <button id="random">🎲 สุ่มเพลง</button>
+  </div>
+  <section class="grid" id="list"></section>
+</main>
+
+<footer>MIC MA ไมค์มา คาราโอเกะ</footer>
+
+<script>
+// เพิ่มเพลงได้ที่นี่: [ชื่อเพลง, ศิลปิน, "th" หรือ "inter"]
+const songs = [
+  ["ที่ชอบที่ชอบ","Jeff Satur","th"],
+  ["ทรงอย่างแบด","Paper Planes","th"],
+  ["แสงสุดท้าย","Bodyslam","th"],
+  ["ความเชื่อ","Bodyslam ft. แอ๊ด คาราบาว","th"],
+  ["ซ่อนกลิ่น","ปาล์มมี่","th"],
+  ["คิดมาก","ปาล์มมี่","th"],
+  ["ทุกอย่าง","Scrubb","th"],
+  ["เล่นของสูง","Big Ass","th"],
+  ["เชือกวิเศษ","LABANOON","th"],
+  ["ฤดูที่แตกต่าง","บอย โกสิยพงษ์","th"],
+  ["Bohemian Rhapsody","Queen","inter"],
+  ["Yesterday","The Beatles","inter"],
+  ["My Way","Frank Sinatra","inter"],
+  ["I Want It That Way","Backstreet Boys","inter"],
+  ["Someone Like You","Adele","inter"],
+  ["Perfect","Ed Sheeran","inter"],
+  ["Shallow","Lady Gaga & Bradley Cooper","inter"],
+  ["Let It Go","Idina Menzel","inter"],
+  ["Dynamite","BTS","inter"],
+  ["Lemon","Kenshi Yonezu","inter"]
+];
+const $ = id => document.getElementById(id);
+let filter = "all", queue = [];
+
+const searchUrl = s => "https://www.youtube.com/results?search_query=" + encodeURIComponent(s[0] + " " + s[1] + " karaoke");
+
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+function visible(){
+  const q = $("search").value.trim().toLowerCase();
+  return songs.filter(s => (filter === "all" || s[2] === filter) && (s[0] + " " + s[1]).toLowerCase().includes(q));
+}
+function render(){
+  const found = visible();
+  $("list").replaceChildren(...found.map(s => {
+    const card = el("article", "", "song"), row = el("div", "", "row");
+    const a = el("a", "ค้นคาราโอเกะ", "btn");
+    a.href = searchUrl(s); a.target = "_blank"; a.rel = "noopener";
+    a.onclick = () => setNow(s);
+    const add = el("button", "+ เข้าคิว");
+    add.onclick = () => { queue.push(s); renderQueue(); };
+    row.append(a, add);
+    card.append(el("span", s[2] === "th" ? "เพลงไทย" : "เพลงสากล", "tag"), el("h3", s[0]), el("span", s[1], "artist"), row);
+    return card;
+  }));
+  if(!found.length) $("list").append(el("p", "ไม่พบเพลง ลองคำค้นอื่น"));
+}
+function renderQueue(){
+  $("queue").replaceChildren(...queue.map((s, i) => {
+    const li = el("li", s[0] + " — " + s[1]), x = el("button", "✕");
+    x.setAttribute("aria-label", "ลบออกจากคิว");
+    x.onclick = () => { queue.splice(i, 1); renderQueue(); };
+    li.append(x);
+    return li;
+  }));
+  if(!queue.length) $("queue").append(el("p", "คิวว่าง กด + เข้าคิว ได้เลย"));
+}
+function setNow(s){
+  $("now").textContent = "🎵 กำลังจะร้อง: " + s[0] + " — " + s[1];
+  const screen = $("screen"), a = el("a", "เปิดคาราโอเกะเพลงนี้ใน YouTube", "btn");
+  a.href = searchUrl(s); a.target = "_blank"; a.rel = "noopener";
+  screen.className = "screen";
+  screen.replaceChildren(a);
+}
+$("next").onclick = () => {
+  if(!queue.length) return;
+  setNow(queue.shift()); renderQueue();
+};
+$("playForm").onsubmit = e => {
+  e.preventDefault();
+  const m = $("link").value.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  if(!m){ alert("ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์วิดีโอ YouTube"); return; }
+  // YouTube ไม่ยอมเล่นแบบฝังเมื่อเปิดไฟล์จากเครื่องโดยตรง จึงเปิดแท็บใหม่แทน
+  if(location.protocol === "file:"){ window.open("https://www.youtube.com/watch?v=" + m[1], "_blank"); return; }
+  const f = el("iframe");
+  f.src = "https://www.youtube.com/embed/" + m[1] + "?autoplay=1";
+  f.allow = "autoplay; encrypted-media; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.title = "วิดีโอคาราโอเกะ";
+  $("screen").className = "screen playing";
+  $("screen").replaceChildren(f);
+};
+document.querySelectorAll(".filter").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".filter").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+$("search").oninput = render;
+$("random").onclick = () => {
+  const v = visible();
+  if(v.length) { setNow(v[Math.floor(Math.random() * v.length)]); $("screen").scrollIntoView({behavior:"smooth", block:"center"}); }
+};
+render(); renderQueue();
+</script>
+</body>
+</html>
