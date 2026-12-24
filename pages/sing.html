@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micma | ร้องเพลง</title>
+  <meta name="description" content="หน้าร้องคาราโอเกะของเว็บ Micma ร้องได้ทุกเพลง สนุกได้ทุกวัน">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/sing.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/sing.js" defer></script>
+</head>
+<body class="sing-body">
+  <!-- พื้นหลังตัวโน้ตลอยและแถบอีควอไลเซอร์ -->
+  <div class="sing-bg" id="bg" aria-hidden="true"></div>
+
+  <div class="sing-wrap" id="singWrap">
+    <!-- แถบโลโก้และปุ่มกลับหน้าแรก -->
+    <header class="sing-bar">
+      <a class="brand-link" href="../index.html" aria-label="Micma หน้าแรก">
+        <img class="brand-logo" src="../assets/micma-logo.webp" width="760" height="275" alt="Micma">
+      </a>
+      <a class="back-pill" href="../index.html">‹ กลับหน้าแรก</a>
+    </header>
+
+    <!-- แสดงเมื่อยังไม่มีเพลงในระบบ -->
+    <section class="stage-card stage-empty" id="stageEmpty" hidden>
+      <img class="section-sticker" src="../assets/sticker-crown.webp" width="262" height="180" alt="">
+      <h1>ยังไม่มีเพลงในระบบ</h1>
+      <p>ให้แอดมินเพิ่มเพลงคาราโอเกะผ่านหน้าหลังบ้านเพื่อเริ่มร้องเพลง</p>
+      <div class="result-actions">
+        <a class="btn-primary result-btn" href="admin.html">ไปหน้าแอดมิน</a>
+        <a class="result-btn result-btn--alt" href="../index.html">กลับหน้าแรก</a>
+      </div>
+    </section>
+
+    <!-- เวทีคาราโอเกะ -->
+    <section class="stage-card" id="stageMain" aria-label="จอคาราโอเกะ" hidden>
+      <form class="stage-search" id="stageSearchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-4-4"/>
+        </svg>
+        <input
+          id="q"
+          type="search"
+          autocomplete="off"
+          placeholder="พิมพ์ชื่อเพลงหรือศิลปิน แล้วเลือกเพลงจากรายการ..."
+          aria-label="ค้นหาเพลงเพื่อร้อง"
+        >
+      </form>
+
+      <div class="search-dropdown" id="sr" role="listbox" aria-label="ผลการค้นหา" hidden></div>
+      <p class="search-empty" id="qe" role="status" hidden>ไม่พบเพลงที่ค้นหา ลองพิมพ์คำที่สั้นลง</p>
+
+      <div class="track-info">
+        <div class="cover c1 track-cover" id="cv"></div>
+        <div class="track-meta">
+          <h1 id="ti"></h1>
+          <small id="ar"></small>
+        </div>
+      </div>
+
+      <!-- จอ YouTube Embed -->
+      <div class="video-stage youtube-stage" id="youtubeStage" hidden>
+        <iframe
+          id="youtubeFrame"
+          title="วิดีโอคาราโอเกะ YouTube"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <!-- จอวิดีโอ MP4 ในเครื่อง (เล่นอัตโนมัติและห้ามย้อนกลับ) -->
+      <div class="video-stage" id="videoStage" hidden>
+        <video
+          id="videoPlayer"
+          playsinline
+          autoplay
+          preload="auto"
+          disablePictureInPicture
+          controlsList="nodownload noplaybackrate"
+        ></video>
+        <button class="video-autoplay-overlay" type="button" id="autoplayBtn" hidden>
+          <span class="video-autoplay-pill">▶ แตะเพื่อเริ่มร้อง (เปิดเสียง)</span>
+        </button>
+      </div>
+
+      <!-- แถบความคืบหน้าสำหรับไฟล์ MP4 -->
+      <div id="localProgressWrap" hidden>
+        <div
+          class="stage-progress is-locked"
+          id="pb"
+          role="progressbar"
+          tabindex="-1"
+          aria-label="ความคืบหน้า"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-disabled="true"
+        >
+          <i id="fl"></i>
+        </div>
+        <div class="stage-time">
+          <span id="cur">00:00</span>
+          <span id="tot">00:00</span>
+        </div>
+      </div>
+
+      <!-- ปุ่มเลือกเพลงด่วน -->
+      <div class="song-picker" id="pick" role="group" aria-label="เลือกเพลง"></div>
+
+      <!-- หน้าสรุปคะแนนเมื่อร้องจบ (โหมด MP4) -->
+      <div class="result-overlay" id="res" role="status" hidden>
+        <small>ร้องจบแล้ว! คะแนนของคุณ</small>
+        <div class="result-score" id="rsc">0</div>
+        <div class="result-stars" id="rst" aria-hidden="true"></div>
+        <h2 id="rmsg"></h2>
+        <div class="result-actions">
+          <button class="btn-primary result-btn" type="button" id="rag">ร้องอีกครั้ง</button>
+          <button class="result-btn result-btn--alt" type="button" id="rnx">เพลงถัดไป</button>
+          <a class="result-btn result-btn--alt" href="../index.html">กลับหน้าแรก</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="sing-note">ร้องได้ทุกเพลง สนุกได้ทุกวัน · Micma Karaoke</p>
+  </div>
+</body>
+</html>

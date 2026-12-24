@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micma | ร้องได้ทุกเพลง สนุกได้ทุกวัน</title>
+  <meta name="description" content="หน้าแรกเว็บคาราโอเกะ Micma ร้องได้ทุกเพลง สนุกได้ทุกวัน ค้นหาเพลงฮิต หมวดเพลง และอันดับเพลงยอดนิยม">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="page-wrap" id="home">
+    <h1 class="visually-hidden">Micma คาราโอเกะออนไลน์ ร้องได้ทุกเพลง สนุกได้ทุกวัน</h1>
+
+    <!-- แถบเมนูหลักด้านบน -->
+    <header class="site-header">
+      <a class="brand-link" href="#home" aria-label="Micma หน้าแรก">
+        <img class="brand-logo" src="assets/micma-logo.webp" width="760" height="275" alt="Micma">
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a class="is-active" href="#home" aria-current="location">หน้าแรก</a>
+        <a href="#cats">หมวดหมู่ ▾</a>
+        <a href="#hits">เพลงฮิต</a>
+        <a href="#fav" data-soon="รายการโปรด">รายการโปรด</a>
+        <a href="#hist" data-soon="ประวัติการร้อง">ประวัติการร้อง</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-admin-btn" id="headerAdminBtn" href="pages/admin.html" hidden>⚙ แก้เพลง</a>
+        <button class="icon-btn" type="button" id="headerSearchBtn" aria-label="ค้นหา">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-4-4"/>
+          </svg>
+        </button>
+        <a class="icon-btn icon-btn--user" id="accountBtn" href="pages/login.html" aria-label="บัญชีของฉัน">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4.2"/>
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>
+          </svg>
+          <span class="account-name" id="accountName" hidden></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ส่วนแบนเนอร์เต็มภาพ (ไม่มีสติกเกอร์หรือองค์ประกอบใดแปะทับภาพ) -->
+    <section class="hero" aria-label="แบนเนอร์">
+      <div class="banner-deck">
+        <div class="hero-banner" id="heroBanner">
+          <img
+            src="assets/micma-banner.webp"
+            width="1800"
+            height="675"
+            alt="แบนเนอร์ Micma ร้องได้ทุกเพลง สนุกได้ทุกวัน"
+            draggable="false"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+
+      <!-- ช่องค้นหาอยู่ใต้แบนเนอร์อย่างเป็นสัดส่วน -->
+      <form class="search-bar" id="searchForm" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-4-4"/>
+        </svg>
+        <input
+          id="q"
+          type="search"
+          autocomplete="off"
+          placeholder="ค้นหาเพลง ชื่อศิลปิน หรือหมวดหมู่..."
+          aria-label="ค้นหาเพลง ชื่อศิลปิน หรือหมวดหมู่"
+        >
+        <button class="btn-primary btn-search" type="submit">ค้นหา</button>
+      </form>
+    </section>
+
+    <!-- แถบหมวดหมู่เพลง -->
+    <div class="chips" id="cats" role="group" aria-label="หมวดเพลง">
+      <button class="chip is-active" type="button" data-cat="all" aria-pressed="true">ทุกหมวดหมู่</button>
+      <button class="chip" type="button" data-cat="เพลงฮิต" aria-pressed="false">เพลงฮิต</button>
+      <button class="chip" type="button" data-cat="เพลงใหม่" aria-pressed="false">★ เพลงใหม่</button>
+      <button class="chip" type="button" data-cat="เพลงรัก" aria-pressed="false">♥ เพลงรัก</button>
+      <button class="chip" type="button" data-cat="เพลงเศร้า" aria-pressed="false">เพลงเศร้า</button>
+      <button class="chip" type="button" data-cat="เพลงยุค 90" aria-pressed="false">♪ เพลงยุค 90</button>
+      <button class="chip" type="button" data-cat="เพลงไทยสากล" aria-pressed="false">เพลงไทยสากล</button>
+    </div>
+
+    <!-- พื้นที่เนื้อหาหลักและแถบด้านข้าง -->
+    <div class="content-grid">
+      <main class="main-col">
+        <!-- เพลงฮิตประจำสัปดาห์ -->
+        <section class="content-section" id="hits" aria-labelledby="hitsTitle">
+          <div class="section-head">
+            <img class="section-sticker" src="assets/sticker-crown.webp" width="262" height="180" alt="">
+            <h2 id="hitsTitle">เพลงฮิตประจำสัปดาห์</h2>
+            <a class="section-link" href="#hits" id="viewAllHits">ดูทั้งหมด →</a>
+          </div>
+
+          <div class="song-grid" id="songs"></div>
+
+          <div class="empty-state" id="empty" role="status" hidden></div>
+        </section>
+
+        <!-- แนะนำสำหรับคุณ -->
+        <section class="content-section" id="fav" aria-labelledby="favTitle">
+          <div class="section-head">
+            <img class="section-sticker section-sticker--star" src="assets/sticker-star.webp" width="81" height="78" alt="">
+            <h2 id="favTitle">แนะนำสำหรับคุณ</h2>
+            <a class="section-link" href="#fav" id="viewAllRec">ดูทั้งหมด →</a>
+          </div>
+
+          <div class="recommend-grid" id="recGrid"></div>
+          <p class="empty-state" id="recEmpty" hidden>เมื่อเพิ่มเพลงแล้ว เพลงแนะนำจะแสดงที่นี่โดยอัตโนมัติ</p>
+        </section>
+
+        <!-- ประวัติการร้อง -->
+        <section class="content-section" id="hist" aria-labelledby="histTitle">
+          <div class="section-head">
+            <h2 id="histTitle">ประวัติการร้อง</h2>
+          </div>
+          <p class="empty-state" id="he">เร็ว ๆ นี้ — ระบบบันทึกประวัติการร้องส่วนตัวกำลังพัฒนา</p>
+        </section>
+      </main>
+
+      <!-- แถบด้านข้าง: อันดับเพลงยอดนิยม -->
+      <aside class="sidebar">
+        <section class="ranking-card" id="rank" aria-labelledby="rankTitle">
+          <h3 id="rankTitle">
+            <img class="section-sticker" src="assets/sticker-crown.webp" width="262" height="180" alt="">
+            <span>อันดับเพลงยอดนิยม</span>
+          </h3>
+
+          <ol class="rank-list" id="rankList"></ol>
+          <p class="empty-state" id="rankEmpty" style="margin: 8px 0 12px" hidden>ยังไม่มีอันดับเพลง</p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="site-footer">
+      <img src="assets/micma-logo.webp" width="760" height="275" alt="Micma">
+      <p>ร้องได้ทุกเพลง สนุกได้ทุกวัน · © 2026 Micma</p>
+      <a class="footer-admin-link" id="adminFooterLink" href="pages/admin.html">⚙ จัดการเพลงและผู้ใช้ (แอดมิน)</a>
+    </footer>
+  </div>
+</body>
+</html>

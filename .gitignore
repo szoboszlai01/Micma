@@ -1,0 +1,23 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database files
+data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

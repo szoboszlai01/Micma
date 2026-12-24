@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micma Admin | จัดการเพลงและสมาชิก</title>
+  <meta name="description" content="หน้าหลังบ้านสำหรับแอดมินเว็บคาราโอเกะ Micma">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="admin-wrap">
+    <!-- แถบเมนูหลังบ้าน -->
+    <header class="site-header admin-header">
+      <a class="brand-link" href="../index.html" aria-label="Micma หน้าแรก">
+        <img class="brand-logo" src="../assets/micma-logo.webp" width="760" height="275" alt="Micma">
+      </a>
+      <span class="admin-badge">หลังบ้านแอดมิน</span>
+
+      <div class="header-actions admin-nav-actions">
+        <a class="back-pill" href="../index.html">‹ หน้าแรก</a>
+        <a class="back-pill" href="sing.html">♪ ร้องเพลง</a>
+        <a class="back-pill" href="login.html" id="accountLink">บัญชี</a>
+      </div>
+    </header>
+
+    <!-- แสดงเมื่อยังไม่ได้ล็อกอินเป็นแอดมิน -->
+    <section class="admin-card admin-guard" id="adminGuard" hidden>
+      <img class="section-sticker" src="../assets/sticker-crown.webp" width="262" height="180" alt="">
+      <h1 id="guardTitle">สำหรับผู้ดูแลระบบเท่านั้น</h1>
+      <p id="guardText">กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินเพื่อจัดการเพลงและดูรายชื่อสมาชิก</p>
+      <div class="form-actions" style="justify-content: center">
+        <a class="btn-primary submit-song-btn" href="login.html">เข้าสู่ระบบแอดมิน</a>
+        <a class="back-pill" href="../index.html">กลับหน้าแรก</a>
+      </div>
+    </section>
+
+    <!-- พื้นที่จัดการหลัก (แสดงเฉพาะเมื่อเซิร์ฟเวอร์ยืนยันสิทธิ์ admin) -->
+    <div id="adminApp" hidden>
+      <!-- สถิติรวมจากฐานข้อมูล SQLite -->
+      <section class="stats-grid" aria-label="สรุปฐานข้อมูล">
+        <div class="stat-card">
+          <span class="stat-label">เพลงทั้งหมด</span>
+          <b class="stat-value" id="statSongs">0</b>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">ยอดเปิดร้องรวม</span>
+          <b class="stat-value stat-value--honey" id="statPlays">0</b>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">สมาชิกทั้งหมด</span>
+          <b class="stat-value" id="statUsers">0</b>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">บัญชีแอดมิน</span>
+          <b class="stat-value stat-value--honey" id="statAdmins">0</b>
+        </div>
+      </section>
+
+      <!-- แท็บสลับ จัดการเพลง / รายชื่อสมาชิก -->
+      <div class="admin-tabs" role="tablist" aria-label="หมวดหมู่หลังบ้าน">
+        <button class="chip is-active" type="button" role="tab" id="tabSongs" aria-selected="true" aria-controls="panelSongs">♪ จัดการเพลงคาราโอเกะ</button>
+        <button class="chip" type="button" role="tab" id="tabUsers" aria-selected="false" aria-controls="panelUsers">👤 รายชื่อสมาชิก</button>
+      </div>
+
+      <!-- แผงที่ 1: จัดการเพลง -->
+      <div id="panelSongs" role="tabpanel" aria-labelledby="tabSongs">
+        <div class="admin-grid">
+          <section class="admin-card" aria-labelledby="formHeading">
+            <div class="admin-card-head">
+              <img class="section-sticker" src="../assets/sticker-crown.webp" width="262" height="180" alt="">
+              <h1 id="formHeading">เพิ่มเพลงใหม่</h1>
+              <button class="chip chip--sm" type="button" id="cancelEditBtn" hidden>ยกเลิกแก้ไข</button>
+            </div>
+
+            <form id="songForm" novalidate>
+              <input type="hidden" id="editId" value="">
+
+              <div class="form-two">
+                <div class="admin-field">
+                  <label for="title">ชื่อเพลง *</label>
+                  <input id="title" type="text" placeholder="เช่น อิจฉา (It-Chaa)" required>
+                </div>
+                <div class="admin-field">
+                  <label for="artist">ชื่อศิลปิน *</label>
+                  <input id="artist" type="text" placeholder="เช่น MEYOU" required>
+                </div>
+              </div>
+
+              <div class="form-two">
+                <div class="admin-field">
+                  <label for="category">หมวดหมู่ *</label>
+                  <select id="category">
+                    <option value="เพลงฮิต">เพลงฮิต</option>
+                    <option value="เพลงใหม่">เพลงใหม่</option>
+                    <option value="เพลงรัก">เพลงรัก</option>
+                    <option value="เพลงเศร้า">เพลงเศร้า</option>
+                    <option value="เพลงยุค 90">เพลงยุค 90</option>
+                    <option value="เพลงไทยสากล">เพลงไทยสากล</option>
+                  </select>
+                </div>
+                <div class="admin-field">
+                  <label for="youtubeUrl">ลิงก์ YouTube</label>
+                  <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <label for="mediaFileInput">ไฟล์วิดีโอ / เพลงคาราโอเกะจากเครื่อง (.mp4, .webm, .mp3, .wav, .ogg, .m4a)</label>
+                <div class="dropzone" id="mediaDropzone" tabindex="0" role="button" aria-label="คลิกหรือลากไฟล์เพลงหรือวิดีโอมาอัปโหลด">
+                  <input
+                    id="mediaFileInput"
+                    type="file"
+                    accept="video/mp4,video/webm,audio/*,.mp4,.webm,.mp3,.wav,.ogg,.m4a"
+                    hidden
+                  >
+                  <div class="dropzone-icon" aria-hidden="true">📤</div>
+                  <div class="dropzone-text">
+                    <strong id="mediaDropTitle">กดเพื่อเลือกไฟล์จากเครื่อง หรือลากมาวางที่นี่</strong>
+                    <small id="mediaDropMeta">รองรับไฟล์สูงสุด 200 MB · อัปโหลดเก็บลงโฟลเดอร์ media/ อัตโนมัติ</small>
+                  </div>
+                  <button class="dropzone-clear" type="button" id="clearMediaBtn" hidden>ล้าง</button>
+                </div>
+
+                <div class="upload-progress" id="uploadProgress" hidden>
+                  <div class="upload-progress-track"><i id="uploadProgressBar" style="width: 0%"></i></div>
+                  <span id="uploadProgressText">กำลังอัปโหลด 0%</span>
+                </div>
+
+                <div class="media-existing-row">
+                  <select id="existingMediaSelect" aria-label="เลือกไฟล์ที่มีอยู่ในโฟลเดอร์ media">
+                    <option value="">หรือเลือกไฟล์ที่มีอยู่ในโฟลเดอร์ media/ ...</option>
+                  </select>
+                </div>
+
+                <input id="mediaUrl" type="text" placeholder="/media/filename.mp4" style="margin-top: 8px" aria-label="ที่อยู่ไฟล์สื่อในเครื่อง">
+              </div>
+
+              <div class="form-msg" id="formMsg" role="status" hidden></div>
+
+              <div class="form-actions">
+                <button class="btn-primary submit-song-btn" type="submit" id="saveBtn">＋ บันทึกเพลง</button>
+                <button class="chip" type="button" id="resetBtn">ล้างฟอร์ม</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="admin-card preview-card" aria-label="ตัวอย่างการ์ดเพลง">
+            <div class="admin-card-head">
+              <img class="section-sticker section-sticker--star" src="../assets/sticker-star.webp" width="81" height="78" alt="">
+              <h2>ตัวอย่างบนหน้าแรก</h2>
+            </div>
+
+            <article class="song-card preview-song">
+              <div class="cover c1" id="prevCover">ชื่อเพลง</div>
+              <b class="song-title" id="prevTitle">ชื่อเพลงของคุณ</b>
+              <small class="song-artist" id="prevArtist">ชื่อศิลปิน</small>
+              <span class="btn-primary btn-sing preview-sing">▶ ร้องเพลง</span>
+            </article>
+
+            <div class="preview-meta">
+              <div><span>หมวดหมู่</span><b id="prevCat">เพลงฮิต</b></div>
+              <div><span>แหล่งวิดีโอ</span><b id="prevSource">ยังไม่ได้ระบุ</b></div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="admin-card library-card" aria-labelledby="libTitle">
+          <div class="library-head">
+            <div>
+              <h2 id="libTitle">คลังเพลงทั้งหมด</h2>
+              <p class="library-sub">แก้ไข ลบ และกดทดลองร้องเพลงที่บันทึกอยู่ใน SQLite ได้ทันที</p>
+            </div>
+            <div class="library-tools">
+              <input class="lib-search" id="libSearch" type="search" placeholder="ค้นหาเพลงในคลัง..." aria-label="ค้นหาเพลงในคลัง">
+              <select class="lib-filter" id="libFilter" aria-label="กรองตามหมวดหมู่">
+                <option value="all">ทุกหมวดหมู่</option>
+                <option value="เพลงฮิต">เพลงฮิต</option>
+                <option value="เพลงใหม่">เพลงใหม่</option>
+                <option value="เพลงรัก">เพลงรัก</option>
+                <option value="เพลงเศร้า">เพลงเศร้า</option>
+                <option value="เพลงยุค 90">เพลงยุค 90</option>
+                <option value="เพลงไทยสากล">เพลงไทยสากล</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="song-table">
+              <thead>
+                <tr>
+                  <th>เพลง</th>
+                  <th>หมวดหมู่</th>
+                  <th>แหล่งวิดีโอ</th>
+                  <th>เปิดร้อง</th>
+                  <th>วันที่เพิ่ม</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="songTableBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="libEmpty" hidden>ยังไม่มีเพลงในคลัง กรอกฟอร์มด้านบนเพื่อเพิ่มเพลงแรกได้เลย</p>
+        </section>
+      </div>
+
+      <!-- แผงที่ 2: รายชื่อสมาชิก -->
+      <div id="panelUsers" role="tabpanel" aria-labelledby="tabUsers" hidden>
+        <section class="admin-card library-card" aria-labelledby="userListTitle" style="margin-top: var(--space-md)">
+          <div class="library-head">
+            <div>
+              <h2 id="userListTitle">รายชื่อสมาชิกในระบบ</h2>
+              <p class="library-sub">ข้อมูลดึงจากตาราง users ใน SQLite (ไม่แสดงรหัสผ่าน)</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="song-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>ชื่อผู้ใช้</th>
+                  <th>สิทธิ์</th>
+                  <th>วันที่สมัคร</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="userEmpty" hidden>ยังไม่มีสมาชิกในระบบ</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,743 @@
+/* ==========================================================================
+   Micma — สไตล์เฉพาะหน้าร้องเพลงคาราโอเกะ (ใช้ตัวแปรร่วมจาก style.css)
+   ========================================================================== */
+
+/* 1. พื้นหลังเวทีและตัวโน้ตลอย */
+.sing-body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -5%, var(--color-bg-glow-1), transparent 70%),
+    radial-gradient(circle at 8% 30%, var(--color-bg-glow-1), transparent 38%),
+    radial-gradient(circle at 94% 62%, var(--color-bg-glow-2), transparent 42%),
+    radial-gradient(var(--color-dot) 2px, transparent 2.4px);
+  background-size: auto, auto, auto, 30px 30px;
+  background-attachment: fixed;
+  padding: var(--space-md);
+}
+
+.sing-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sing-bg .note {
+  position: absolute;
+  bottom: -60px;
+  color: var(--color-honey);
+  opacity: 0;
+  font-family: var(--font-display);
+  text-shadow: 0 2px 0 rgba(107, 51, 32, 0.16);
+  animation: note-float var(--d) linear var(--w) infinite;
+}
+
+.sing-bg .eq-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0.28;
+}
+
+.sing-bg .eq-strip i {
+  width: min(2.2vw, 14px);
+  height: var(--h);
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(var(--color-honey), var(--color-lyric-sung));
+  transform-origin: bottom;
+  animation: eq-bounce 1.2s ease-in-out var(--w) infinite alternate;
+}
+
+/* 2. โครงร่างและแถบด้านบน */
+.sing-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  transition: max-width 0.3s var(--ease-smooth);
+}
+
+.sing-wrap.is-video-mode {
+  max-width: 100%;
+}
+
+.sing-wrap.is-video-mode .stage-card {
+  padding: 14px 16px 18px;
+}
+
+.sing-wrap.is-video-mode .video-stage {
+  margin: var(--space-sm) 0 var(--space-xs);
+}
+
+.youtube-stage iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78svh;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.sing-wrap.is-video-mode .video-stage video {
+  width: 100%;
+  max-height: 78svh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.sing-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.back-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-raised-top), var(--color-raised-bottom));
+  box-shadow: var(--shadow-btn-raised);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform var(--dur-bounce) var(--ease-spring), box-shadow var(--dur-fast);
+}
+
+.back-pill:active {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: var(--shadow-btn-raised-active);
+}
+
+/* 3. การ์ดเวทีคาราโอเกะ */
+.stage-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-lg);
+  background: linear-gradient(180deg, var(--color-stage-top), var(--color-stage-bottom));
+  border: 2.5px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.stage-card[hidden] {
+  display: none;
+}
+
+.stage-empty {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+}
+
+.stage-empty .section-sticker {
+  height: 52px;
+  margin: 0 auto var(--space-sm);
+}
+
+.stage-empty h1 {
+  font-size: var(--text-2xl);
+}
+
+.stage-empty p {
+  margin: var(--space-xs) auto var(--space-lg);
+  max-width: 420px;
+  color: var(--color-ink-muted);
+}
+
+/* 4. ช่องค้นหาและรายการผลลัพธ์ */
+.stage-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 18px;
+  margin-bottom: var(--space-md);
+  background: var(--color-surface-soft);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 2px 3px rgba(107, 51, 32, 0.06);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.stage-search:focus-within {
+  border-color: var(--color-honey-deep);
+  box-shadow: 0 0 0 3px rgba(255, 186, 41, 0.24);
+}
+
+.stage-search svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.stage-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  padding: 9px 0;
+  font-size: var(--text-base);
+}
+
+.stage-search input::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 0.82;
+}
+
+.search-dropdown {
+  margin: -8px 0 var(--space-md);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.search-dropdown[hidden] {
+  display: none;
+}
+
+.search-dropdown button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 9px 14px;
+  border: 0;
+  border-top: 2px dashed var(--color-line);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  transition: background-color var(--dur-fast);
+}
+
+.search-dropdown button:first-child {
+  border-top: 0;
+}
+
+.search-dropdown button:hover,
+.search-dropdown button:focus-visible {
+  background: var(--color-surface-soft);
+}
+
+.search-dropdown .cover {
+  width: 44px;
+  aspect-ratio: 1;
+  font-size: 0;
+  border-radius: 10px;
+  flex: none;
+}
+
+.search-dropdown small {
+  display: block;
+  font-family: var(--font-body);
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+}
+
+.search-dropdown .go-label {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--color-lyric-sung);
+  white-space: nowrap;
+}
+
+.search-empty {
+  margin: -6px 0 var(--space-sm) 14px;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.search-empty[hidden] {
+  display: none;
+}
+
+/* 5. ข้อมูลเพลงปัจจุบัน */
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.track-cover {
+  width: 66px;
+  aspect-ratio: 1;
+  border-radius: 15px;
+  font-size: 11px;
+  border: 2px solid var(--color-line);
+  flex: none;
+}
+
+.track-meta h1 {
+  font-size: var(--text-xl);
+  line-height: 1.25;
+}
+
+.track-meta small {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* 6. จอวิดีโอคาราโอเกะ / เนื้อเพลงไล่สีและนับถอยหลัง */
+.video-stage {
+  position: relative;
+  margin: var(--space-md) 0 var(--space-sm);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2.5px solid var(--color-line);
+  background: #140b06;
+  box-shadow: var(--shadow-soft);
+}
+
+.video-stage[hidden],
+.lyric-viewport[hidden] {
+  display: none;
+}
+
+.video-stage video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #000;
+  pointer-events: none;
+  user-select: none;
+}
+
+.video-autoplay-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: var(--space-md);
+  background: rgba(20, 10, 5, 0.58);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+}
+
+.video-autoplay-overlay[hidden] {
+  display: none;
+}
+
+.video-autoplay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--color-play-edge);
+  background: linear-gradient(180deg, var(--color-play-top), var(--color-play-mid) 58%, var(--color-play-bottom));
+  color: var(--color-play-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  box-shadow: 0 6px 0 var(--color-play-edge), 0 18px 28px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+  transition: transform var(--dur-bounce) var(--ease-spring);
+}
+
+.video-autoplay-overlay:hover .video-autoplay-pill {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.video-autoplay-overlay:active .video-autoplay-pill {
+  transform: translateY(3px) scale(0.97);
+}
+
+.lyric-viewport {
+  position: relative;
+  height: 300px;
+  margin: var(--space-md) 0 var(--space-xs);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+
+.lyric-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  text-align: center;
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.lyric-line {
+  position: relative;
+  display: block;
+  padding: 8px 6px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--color-lyric-base);
+  opacity: 0.34;
+  transform: scale(0.88);
+  transition: opacity 0.38s, transform 0.42s var(--ease-spring);
+}
+
+.lyric-line.is-current {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lyric-line.is-done {
+  opacity: 0.28;
+}
+
+.lyric-line i {
+  position: absolute;
+  inset: 8px 6px;
+  font-style: normal;
+  color: var(--color-lyric-sung);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.38);
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 98px;
+  font-weight: 600;
+  color: var(--color-lyric-sung);
+  text-shadow: 0 5px 0 var(--color-edge);
+  pointer-events: none;
+}
+
+.countdown.is-on {
+  display: grid;
+  animation: count-pop 0.9s ease-out infinite;
+}
+
+/* 7. แถบความคืบหน้าและปุ่มควบคุม */
+.stage-progress {
+  position: relative;
+  height: 9px;
+  margin: 6px 4px 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+  box-shadow: inset 0 2px 3px rgba(107, 51, 32, 0.14);
+  cursor: pointer;
+}
+
+.stage-progress.is-locked {
+  cursor: default;
+}
+
+.stage-progress.is-locked i::after {
+  width: 16px;
+  height: 16px;
+  right: -8px;
+}
+
+.stage-btn[hidden] {
+  display: none;
+}
+
+.stage-progress i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-honey-deep), var(--color-honey-top));
+}
+
+.stage-progress i::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--color-honey);
+  border: 3px solid var(--color-surface);
+  box-shadow: 0 2px 6px rgba(107, 51, 32, 0.3);
+}
+
+.stage-time {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 4px 6px;
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: var(--space-xs);
+}
+
+.stage-controls[hidden] {
+  display: none;
+}
+
+.stage-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--color-line);
+  background: linear-gradient(180deg, var(--color-raised-top), var(--color-raised-bottom));
+  box-shadow: var(--shadow-btn-raised);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--dur-bounce) var(--ease-spring), box-shadow var(--dur-fast);
+}
+
+.stage-btn:active {
+  transform: translateY(3px) scale(0.94);
+  box-shadow: var(--shadow-btn-raised-active);
+}
+
+.stage-btn--play {
+  width: 74px;
+  height: 74px;
+  font-size: 26px;
+}
+
+/* 8. แถบเลือกเพลงด่วน */
+.song-picker {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: var(--space-md) 4px 4px;
+  scrollbar-width: none;
+}
+
+.song-picker::-webkit-scrollbar {
+  display: none;
+}
+
+.song-picker button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 16px 5px 5px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-raised-top), var(--color-raised-bottom));
+  box-shadow: var(--shadow-btn-raised);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-bounce) var(--ease-spring), box-shadow var(--dur-fast);
+}
+
+.song-picker button .cover {
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.song-picker button[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--color-cocoa-top), var(--color-cocoa-bottom));
+  border-color: var(--color-cocoa-edge);
+  color: var(--color-on-cocoa);
+  text-shadow: var(--color-text-shadow-cocoa);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.song-picker button:active {
+  transform: translateY(3px) scale(0.95);
+}
+
+/* 9. หน้าสรุปคะแนนเมื่อร้องจบ */
+.result-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: var(--space-lg);
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.result-overlay[hidden] {
+  display: none;
+}
+
+.result-overlay small {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.result-score {
+  font-family: var(--font-display);
+  font-size: clamp(78px, 22vw, 126px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-lyric-sung);
+  text-shadow: 0 5px 0 var(--color-edge);
+}
+
+.result-stars {
+  font-size: 32px;
+  letter-spacing: 5px;
+  color: var(--color-honey);
+  text-shadow: 0 2px 0 var(--color-edge);
+}
+
+.result-overlay h2 {
+  font-size: var(--text-xl);
+  margin: 4px 0 var(--space-md);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.result-btn {
+  padding: 10px 26px;
+  font-size: var(--text-base);
+}
+
+.result-btn--alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-raised-top), var(--color-raised-bottom));
+  box-shadow: var(--shadow-btn-raised);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--dur-bounce) var(--ease-spring), box-shadow var(--dur-fast);
+}
+
+.result-btn--alt:active {
+  transform: translateY(3px) scale(0.96);
+  box-shadow: var(--shadow-btn-raised-active);
+}
+
+.sing-note {
+  margin: var(--space-md) 4px 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+/* 10. แอนิเมชันและ hover */
+@media (hover: hover) {
+  .back-pill:hover,
+  .result-btn--alt:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  .stage-btn:not(.stage-btn--play):hover {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  .song-picker button:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+@keyframes count-pop {
+  from {
+    transform: scale(1.35);
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes note-float {
+  0% {
+    transform: translate(0, 0) rotate(-12deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.48;
+  }
+  90% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate(var(--x), -112vh) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eq-bounce {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+/* 11. รองรับมือถือและลดแอนิเมชัน */
+@media (max-width: 640px) {
+  .sing-body {
+    padding: var(--space-sm);
+  }
+
+  .stage-card {
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .stage-controls {
+    gap: 12px;
+  }
+
+  .stage-btn--play {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sing-bg .note {
+    opacity: 0.28;
+    bottom: auto;
+    top: var(--y);
+  }
+}
