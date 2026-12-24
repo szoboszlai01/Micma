@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micma | ล็อกอิน / สมัครสมาชิก</title>
+  <meta name="description" content="เข้าสู่ระบบหรือสมัครสมาชิกเว็บคาราโอเกะ Micma ร้องได้ทุกเพลง สนุกได้ทุกวัน">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/login.js" defer></script>
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <a class="back-pill" href="../index.html">‹ กลับหน้าแรก</a>
+
+    <section class="auth-card" aria-labelledby="authTitle">
+      <a class="auth-logo-link" href="../index.html" aria-label="Micma หน้าแรก">
+        <img class="auth-logo" src="../assets/micma-logo.webp" width="760" height="275" alt="Micma">
+      </a>
+      <h1 id="authTitle" class="auth-sub">ร้องได้ทุกเพลง สนุกได้ทุกวัน</h1>
+
+      <!-- แสดงสถานะเมื่อล็อกอินอยู่แล้ว -->
+      <div class="session-box" id="sessionBox" hidden>
+        <p id="sessionText"></p>
+        <div class="session-actions">
+          <a class="btn-primary auth-submit" href="../index.html">กลับหน้าแรก</a>
+          <a class="back-pill" id="sessionAdminLink" href="admin.html" hidden>⚙ หน้าแอดมิน</a>
+          <button class="back-pill" type="button" id="logoutBtn">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <!-- สลับแท็บ ล็อกอิน / สมัครสมาชิก -->
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="เลือกรูปแบบการใช้งาน">
+        <button type="button" role="tab" id="t-login" aria-selected="true" aria-controls="login">ล็อกอิน</button>
+        <button type="button" role="tab" id="t-signup" aria-selected="false" aria-controls="signup">สมัครสมาชิก</button>
+      </div>
+
+      <!-- ฟอร์มล็อกอิน -->
+      <form id="login" role="tabpanel" aria-labelledby="t-login" novalidate>
+        <div class="field">
+          <label for="lu">ชื่อผู้ใช้ (username)</label>
+          <div class="input-pill">
+            <input id="lu" type="text" autocomplete="username" placeholder="เช่น micma_user">
+          </div>
+          <div class="field-err" data-for="lu"></div>
+        </div>
+
+        <div class="field">
+          <label for="lp">รหัสผ่าน</label>
+          <div class="input-pill">
+            <input id="lp" type="password" autocomplete="current-password" placeholder="รหัสผ่านของคุณ">
+            <button type="button" class="eye-btn" aria-label="แสดงรหัสผ่าน" data-t="lp"></button>
+          </div>
+          <div class="field-err" data-for="lp"></div>
+        </div>
+
+        <div class="form-row">
+          <span></span>
+          <a href="#forgot" id="fg">ลืมรหัสผ่าน?</a>
+        </div>
+
+        <button class="btn-primary auth-submit" type="submit" id="loginSubmit">เข้าสู่ระบบ</button>
+        <p class="auth-switch">ยังไม่มีบัญชี? <button type="button" data-go="signup">สมัครสมาชิกเลย</button></p>
+      </form>
+
+      <!-- ฟอร์มสมัครสมาชิก (ได้สิทธิ์ user เท่านั้น) -->
+      <form id="signup" role="tabpanel" aria-labelledby="t-signup" novalidate hidden>
+        <div class="field">
+          <label for="su">ชื่อผู้ใช้ (username)</label>
+          <div class="input-pill">
+            <input id="su" type="text" autocomplete="username" placeholder="ตัวอักษรอังกฤษ/ตัวเลข 3–32 ตัว">
+          </div>
+          <div class="field-err" data-for="su"></div>
+        </div>
+
+        <div class="field">
+          <label for="sp">รหัสผ่าน</label>
+          <div class="input-pill">
+            <input id="sp" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร">
+            <button type="button" class="eye-btn" aria-label="แสดงรหัสผ่าน" data-t="sp"></button>
+          </div>
+          <div class="field-err" data-for="sp"></div>
+        </div>
+
+        <div class="field">
+          <label for="sc">ยืนยันรหัสผ่าน</label>
+          <div class="input-pill">
+            <input id="sc" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านอีกครั้ง">
+          </div>
+          <div class="field-err" data-for="sc"></div>
+        </div>
+
+        <label class="check-row">
+          <input id="st" type="checkbox">
+          <span>ฉันยอมรับ <a href="#terms" id="termsLink">ข้อตกลงการใช้งาน</a> และ <a href="#privacy" id="privacyLink">นโยบายความเป็นส่วนตัว</a></span>
+        </label>
+        <div class="field-err field-err--check" data-for="st"></div>
+
+        <button class="btn-primary auth-submit" type="submit" id="signupSubmit">สมัครสมาชิก</button>
+        <p class="auth-switch">มีบัญชีอยู่แล้ว? <button type="button" data-go="login">ล็อกอิน</button></p>
+      </form>
+
+      <div class="auth-msg" id="msg" role="status" hidden></div>
+    </section>
+
+    <p class="auth-note">ข้อมูลสมาชิกและเซสชันจัดเก็บอย่างปลอดภัยในฐานข้อมูล SQLite ฝั่งเซิร์ฟเวอร์</p>
+  </main>
+</body>
+</html>
